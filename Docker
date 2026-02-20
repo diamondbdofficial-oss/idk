@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# ১. সিস্টেম আপডেট
+sudo apt update && sudo apt upgrade -y
+
+# ২. ডকার (Docker) ইনস্টল
+echo "Installing Docker..."
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+
+# ৩. Playit.gg ইনস্টল
+echo "Installing Playit.gg..."
+curl -SsL https://playit-cloud.github.io/ppa/key.gpg | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/playit.gpg >/dev/null
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/playit.gpg] https://playit-cloud.github.io/ppa/data ./" | sudo tee /etc/apt/sources.list.d/playit-cloud.list
+sudo apt update
+sudo apt install playit -y
+
+# ৪. আপনার পছন্দের "docker" ডিরেক্টরি তৈরি
+mkdir -p ~/docker
+cd ~/docker
+
+echo "------------------------------------------"
+echo "সবকিছু ইনস্টল হয়ে গেছে!"
+echo "Docker এবং Playit এখন রেডি।"
+echo "আপনার প্রজেক্ট ফাইলগুলো 'docker' ফোল্ডারে আছে।"
+echo "Playit শুরু করতে টাইপ করুন: playit"
+echo "------------------------------------------"
